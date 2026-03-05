@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة النمو الذكي للطالبة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A853;
+    --gold-light: #F2CC7E;
+    --gold-dark: #A07830;
+    --emerald: #1A6B4A;
+    --emerald-light: #2A9B6E;
+    --emerald-glow: #3ECFA0;
+    --cream: #FDF8EF;
+    --ink: #1C1A16;
+    --ink-soft: #3D3828;
+    --progress: #F2AE30;
+    --support: #4A90D9;
+    --bg-main: #0F1A14;
+    --bg-card: #162018;
+    --bg-panel: #1C2A1E;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Cairo’, ‘Tajawal’, sans-serif;
+background: var(–bg-main);
+color: var(–cream);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* Background Pattern */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse 80% 50% at 20% 10%, rgba(212,168,83,0.08) 0%, transparent 60%),
+radial-gradient(ellipse 60% 40% at 80% 90%, rgba(26,107,74,0.12) 0%, transparent 60%),
+radial-gradient(ellipse 40% 30% at 50% 50%, rgba(62,207,160,0.04) 0%, transparent 50%);
+pointer-events: none;
+z-index: 0;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+/* Header */
+.header {
+text-align: center;
+padding: 40px 20px 30px;
+position: relative;
+}
+
+.header-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(212,168,83,0.12);
+border: 1px solid rgba(212,168,83,0.3);
+border-radius: 50px;
+padding: 6px 20px;
+font-size: 13px;
+color: var(–gold-light);
+letter-spacing: 2px;
+margin-bottom: 20px;
+animation: fadeSlideDown 0.6s ease;
+}
+
+.header h1 {
+font-size: clamp(28px, 5vw, 48px);
+font-weight: 900;
+background: linear-gradient(135deg, var(–gold-light), var(–gold), var(–emerald-glow));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+line-height: 1.3;
+animation: fadeSlideDown 0.7s ease;
+}
+
+.header p {
+color: rgba(253,248,239,0.55);
+font-size: 15px;
+margin-top: 10px;
+animation: fadeSlideDown 0.8s ease;
+}
+
+/* Student Info Section */
+.student-section {
+background: var(–bg-card);
+border: 1px solid rgba(212,168,83,0.2);
+border-radius: 20px;
+padding: 28px 32px;
+margin-bottom: 24px;
+animation: fadeSlideUp 0.6s ease 0.1s both;
+}
+
+.student-section h2 {
+font-size: 14px;
+color: var(–gold);
+letter-spacing: 3px;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.student-section h2::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(to left, transparent, rgba(212,168,83,0.3));
+}
+
+.student-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 16px;
+}
+
+.field-group label {
+display: block;
+font-size: 11px;
+color: rgba(253,248,239,0.45);
+letter-spacing: 1.5px;
+margin-bottom: 6px;
+}
+
+.field-group input, .field-group select {
+width: 100%;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(212,168,83,0.15);
+border-radius: 10px;
+padding: 10px 14px;
+color: var(–cream);
+font-family: inherit;
+font-size: 14px;
+outline: none;
+transition: border-color 0.3s, background 0.3s;
+}
+
+.field-group input:focus, .field-group select:focus {
+border-color: rgba(212,168,83,0.5);
+background: rgba(212,168,83,0.06);
+}
+
+.field-group select option { background: #1C2A1E; }
+
+/* Skills Grid */
+.skills-section {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 20px;
+margin-bottom: 24px;
+}
+
+.skill-card {
+background: var(–bg-card);
+border: 1px solid rgba(212,168,83,0.15);
+border-radius: 18px;
+padding: 22px;
+animation: fadeSlideUp 0.6s ease both;
+transition: border-color 0.3s, transform 0.3s;
+}
+
+.skill-card:hover {
+border-color: rgba(212,168,83,0.35);
+transform: translateY(-3px);
+}
+
+.skill-card:nth-child(1) { animation-delay: 0.15s; }
+.skill-card:nth-child(2) { animation-delay: 0.2s; }
+.skill-card:nth-child(3) { animation-delay: 0.25s; }
+.skill-card:nth-child(4) { animation-delay: 0.3s; }
+.skill-card:nth-child(5) { animation-delay: 0.35s; }
+
+.skill-card-header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 18px;
+}
+
+.skill-icon {
+width: 44px;
+height: 44px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+flex-shrink: 0;
+}
+
+.icon-gold { background: rgba(212,168,83,0.15); }
+.icon-emerald { background: rgba(26,107,74,0.25); }
+.icon-blue { background: rgba(74,144,217,0.15); }
+.icon-rose { background: rgba(217,74,100,0.15); }
+.icon-purple { background: rgba(150,74,217,0.15); }
+
+.skill-card-header h3 { font-size: 15px; font-weight: 700; color: var(–cream); }
+.skill-card-header p { font-size: 11px; color: rgba(253,248,239,0.4); margin-top: 2px; }
+
+/* Level Buttons */
+.level-buttons {
+display: flex;
+gap: 8px;
+margin-bottom: 14px;
+}
+
+.level-btn {
+flex: 1;
+padding: 8px 4px;
+border-radius: 10px;
+border: 1.5px solid transparent;
+background: rgba(255,255,255,0.04);
+color: rgba(253,248,239,0.5);
+font-family: inherit;
+font-size: 11px;
+cursor: pointer;
+transition: all 0.25s;
+text-align: center;
+font-weight: 600;
+}
+
+.level-btn:hover { background: rgba(255,255,255,0.08); }
+
+.level-btn.active-mastered {
+background: rgba(62,207,160,0.15);
+border-color: var(–emerald-glow);
+color: var(–emerald-glow);
+}
+
+.level-btn.active-progress {
+background: rgba(242,174,48,0.15);
+border-color: var(–progress);
+color: var(–progress);
+}
+
+.level-btn.active-support {
+background: rgba(74,144,217,0.15);
+border-color: var(–support);
+color: var(–support);
+}
+
+/* Score Slider */
+.score-row {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-top: 10px;
+}
+
+.score-row label { font-size: 11px; color: rgba(253,248,239,0.45); white-space: nowrap; }
+
+.score-row input[type=range] {
+flex: 1;
+height: 4px;
+-webkit-appearance: none;
+background: rgba(255,255,255,0.1);
+border-radius: 10px;
+outline: none;
+cursor: pointer;
+}
+
+.score-row input[type=range]::-webkit-slider-thumb {
+-webkit-appearance: none;
+width: 16px;
+height: 16px;
+border-radius: 50%;
+background: var(–gold);
+cursor: pointer;
+box-shadow: 0 0 8px rgba(212,168,83,0.5);
+}
+
+.score-display {
+min-width: 36px;
+text-align: center;
+font-size: 13px;
+font-weight: 700;
+color: var(–gold);
+}
+
+/* Notes Input */
+.notes-input {
+width: 100%;
+background: rgba(255,255,255,0.03);
+border: 1px solid rgba(212,168,83,0.1);
+border-radius: 10px;
+padding: 8px 12px;
+color: var(–cream);
+font-family: inherit;
+font-size: 12px;
+resize: none;
+outline: none;
+margin-top: 10px;
+transition: border-color 0.3s;
+}
+
+.notes-input:focus { border-color: rgba(212,168,83,0.4); }
+
+/* Monthly Challenge */
+.challenge-section {
+background: linear-gradient(135deg, rgba(212,168,83,0.08), rgba(26,107,74,0.08));
+border: 1px solid rgba(212,168,83,0.25);
+border-radius: 18px;
+padding: 24px;
+margin-bottom: 24px;
+animation: fadeSlideUp 0.6s ease 0.4s both;
+}
+
+.challenge-section h2 {
+font-size: 14px;
+color: var(–gold);
+letter-spacing: 3px;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.challenge-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+}
+
+.challenge-item {
+background: rgba(255,255,255,0.03);
+border: 1px solid rgba(212,168,83,0.12);
+border-radius: 12px;
+padding: 14px 16px;
+cursor: pointer;
+transition: all 0.25s;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.challenge-item:hover { background: rgba(212,168,83,0.08); border-color: rgba(212,168,83,0.3); }
+.challenge-item.selected { background: rgba(212,168,83,0.12); border-color: var(–gold); }
+
+.challenge-item input[type=checkbox] { display: none; }
+
+.challenge-check {
+width: 20px;
+height: 20px;
+border-radius: 6px;
+border: 1.5px solid rgba(212,168,83,0.4);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+transition: all 0.2s;
+}
+
+.challenge-item.selected .challenge-check {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–ink);
+font-size: 11px;
+}
+
+.challenge-text { font-size: 13px; color: rgba(253,248,239,0.75); }
+
+/* Overall Score */
+.score-section {
+background: var(–bg-card);
+border: 1px solid rgba(212,168,83,0.2);
+border-radius: 18px;
+padding: 28px;
+margin-bottom: 24px;
+animation: fadeSlideUp 0.6s ease 0.45s both;
+}
+
+.score-overview {
+display: flex;
+align-items: center;
+gap: 30px;
+flex-wrap: wrap;
+}
+
+.big-score {
+text-align: center;
+min-width: 120px;
+}
+
+.big-score .number {
+font-size: 64px;
+font-weight: 900;
+line-height: 1;
+background: linear-gradient(135deg, var(–gold-light), var(–gold));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.big-score .label { font-size: 11px; color: rgba(253,248,239,0.4); letter-spacing: 2px; margin-top: 4px; }
+
+.score-bars { flex: 1; min-width: 200px; }
+
+.bar-item { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.bar-label span:first-child { font-size: 12px; color: rgba(253,248,239,0.6); }
+.bar-label span:last-child { font-size: 12px; font-weight: 700; color: var(–gold); }
+
+.bar-track {
+height: 6px;
+background: rgba(255,255,255,0.06);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.bar-fill {
+height: 100%;
+border-radius: 10px;
+transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fill-gold { background: linear-gradient(to left, var(–gold-light), var(–gold)); }
+.fill-emerald { background: linear-gradient(to left, var(–emerald-glow), var(–emerald-light)); }
+.fill-blue { background: linear-gradient(to left, #6DB8F5, var(–support)); }
+.fill-rose { background: linear-gradient(to left, #F58696, #D94A64); }
+.fill-purple { background: linear-gradient(to left, #C096F5, #964AD9); }
+
+/* Level Badge */
+.level-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 10px 20px;
+border-radius: 50px;
+font-size: 14px;
+font-weight: 700;
+margin-top: 16px;
+border: 1.5px solid;
+transition: all 0.4s;
+}
+
+.badge-excellent { background: rgba(62,207,160,0.1); border-color: var(–emerald-glow); color: var(–emerald-glow); }
+.badge-good { background: rgba(212,168,83,0.1); border-color: var(–gold); color: var(–gold); }
+.badge-needs { background: rgba(74,144,217,0.1); border-color: var(–support); color: var(–support); }
+
+/* Action Buttons */
+.actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 24px;
+animation: fadeSlideUp 0.6s ease 0.5s both;
+}
+
+.btn {
+padding: 13px 28px;
+border-radius: 12px;
+border: none;
+font-family: inherit;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.25s;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(–gold), var(–gold-dark));
+color: var(–ink);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,83,0.35); }
+
+.btn-secondary {
+background: rgba(26,107,74,0.2);
+border: 1.5px solid rgba(62,207,160,0.3);
+color: var(–emerald-glow);
+}
+
+.btn-secondary:hover { background: rgba(26,107,74,0.35); transform: translateY(-2px); }
+
+.btn-outline {
+background: transparent;
+border: 1.5px solid rgba(212,168,83,0.25);
+color: rgba(253,248,239,0.6);
+}
+
+.btn-outline:hover { border-color: rgba(212,168,83,0.5); color: var(–cream); }
+
+/* Preview Card */
+.preview-wrapper {
+animation: fadeSlideUp 0.6s ease 0.55s both;
+display: none;
+}
+
+.preview-wrapper.visible { display: block; }
+
+.preview-card {
+background: linear-gradient(145deg, #1A2B1E, #0F1A14);
+border: 1px solid rgba(212,168,83,0.35);
+border-radius: 24px;
+padding: 36px;
+position: relative;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.preview-card::before {
+content: ‘’;
+position: absolute;
+top: -80px; right: -80px;
+width: 300px; height: 300px;
+background: radial-gradient(circle, rgba(212,168,83,0.08), transparent 70%);
+pointer-events: none;
+}
+
+.preview-card::after {
+content: ‘’;
+position: absolute;
+bottom: -60px; left: -60px;
+width: 250px; height: 250px;
+background: radial-gradient(circle, rgba(62,207,160,0.07), transparent 70%);
+pointer-events: none;
+}
+
+.card-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 28px;
+flex-wrap: wrap;
+gap: 16px;
+}
+
+.card-school {
+font-size: 11px;
+color: rgba(212,168,83,0.6);
+letter-spacing: 2px;
+margin-bottom: 6px;
+}
+
+.card-student-name {
+font-size: 26px;
+font-weight: 900;
+color: var(–cream);
+line-height: 1.2;
+}
+
+.card-meta { font-size: 12px; color: rgba(253,248,239,0.4); margin-top: 4px; }
+
+.card-score-circle {
+width: 90px;
+height: 90px;
+border-radius: 50%;
+background: conic-gradient(var(–gold) var(–pct, 0%), rgba(255,255,255,0.05) 0%);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+
+.card-score-inner {
+width: 74px;
+height: 74px;
+border-radius: 50%;
+background: #1A2B1E;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.card-score-inner .num { font-size: 22px; font-weight: 900; color: var(–gold); line-height: 1; }
+.card-score-inner .lbl { font-size: 9px; color: rgba(253,248,239,0.4); letter-spacing: 1px; }
+
+.card-skills {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+gap: 12px;
+margin-bottom: 24px;
+}
+
+.card-skill-item {
+background: rgba(255,255,255,0.03);
+border-radius: 12px;
+padding: 12px 14px;
+border: 1px solid rgba(255,255,255,0.06);
+}
+
+.card-skill-header {
+display: flex;
+align-items: center;
+gap: 6px;
+margin-bottom: 8px;
+}
+
+.card-skill-header span:first-child { font-size: 16px; }
+.card-skill-header span:last-child { font-size: 11px; color: rgba(253,248,239,0.55); font-weight: 600; }
+
+.mini-bar {
+height: 4px;
+background: rgba(255,255,255,0.06);
+border-radius: 10px;
+overflow: hidden;
+margin-bottom: 5px;
+}
+
+.mini-bar-fill { height: 100%; border-radius: 10px; }
+
+.skill-level-tag {
+font-size: 10px;
+font-weight: 700;
+padding: 2px 8px;
+border-radius: 20px;
+display: inline-block;
+}
+
+.tag-mastered { background: rgba(62,207,160,0.15); color: var(–emerald-glow); }
+.tag-progress { background: rgba(242,174,48,0.15); color: var(–progress); }
+.tag-support { background: rgba(74,144,217,0.15); color: var(–support); }
+
+.card-badges {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 20px;
+}
+
+.badge-chip {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 6px 14px;
+border-radius: 50px;
+font-size: 11px;
+font-weight: 600;
+background: rgba(212,168,83,0.1);
+border: 1px solid rgba(212,168,83,0.25);
+color: var(–gold-light);
+}
+
+.card-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 18px;
+border-top: 1px solid rgba(255,255,255,0.06);
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.card-footer-text { font-size: 11px; color: rgba(253,248,239,0.3); }
+
+.print-section-title {
+font-size: 14px;
+color: var(–gold);
+letter-spacing: 3px;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.print-section-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(to left, transparent, rgba(212,168,83,0.3));
+}
+
+/* Animations */
+@keyframes fadeSlideDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Print Styles */
+@media print {
+body { background: white; color: black; }
+body::before { display: none; }
+.student-section, .skills-section, .challenge-section, .score-section, .actions { display: none; }
+.preview-wrapper { display: block !important; }
+.preview-card { background: white; border: 2px solid #D4A853; box-shadow: none; }
+.preview-card::before, .preview-card::after { display: none; }
+.card-student-name, .card-score-inner .num { color: #1C1A16; }
+.card-school, .card-meta, .card-footer-text { color: #666; }
+.card-skill-header span:last-child { color: #444; }
+.header { display: none; }
+}
+
+/* Learning Style Selector */
+.learning-style-section {
+margin-top: 20px;
+padding-top: 20px;
+border-top: 1px solid rgba(212,168,83,0.1);
+}
+
+.learning-style-section > label {
+display: block;
+font-size: 11px;
+color: rgba(253,248,239,0.45);
+letter-spacing: 1.5px;
+margin-bottom: 12px;
+}
+
+.style-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+gap: 10px;
+}
+
+.style-card {
+background: rgba(255,255,255,0.03);
+border: 1.5px solid rgba(255,255,255,0.07);
+border-radius: 14px;
+padding: 14px 10px;
+text-align: center;
+cursor: pointer;
+transition: all 0.25s;
+position: relative;
+overflow: hidden;
+}
+
+.style-card:hover {
+background: rgba(255,255,255,0.06);
+transform: translateY(-2px);
+}
+
+.style-card.selected-visual   { background: rgba(74,144,217,0.12); border-color: #4A90D9; }
+.style-card.selected-auditory { background: rgba(62,207,160,0.12); border-color: #3ECFA0; }
+.style-card.selected-kinetic  { background: rgba(242,174,48,0.12);  border-color: #F2AE30; }
+.style-card.selected-reading  { background: rgba(212,168,83,0.12);  border-color: #D4A853; }
+.style-card.selected-social   { background: rgba(217,74,164,0.12);  border-color: #D94AA4; }
+.style-card.selected-logical  { background: rgba(150,74,217,0.12);  border-color: #964AD9; }
+
+.style-card .style-emoji { font-size: 26px; display: block; margin-bottom: 6px; }
+
+.style-card .style-name {
+font-size: 12px;
+font-weight: 700;
+color: rgba(253,248,239,0.75);
+display: block;
+margin-bottom: 3px;
+}
+
+.style-card .style-desc {
+font-size: 10px;
+color: rgba(253,248,239,0.35);
+line-height: 1.4;
+}
+
+.style-card.selected-visual   .style-name { color: #6DB8F5; }
+.style-card.selected-auditory .style-name { color: #3ECFA0; }
+.style-card.selected-kinetic  .style-name { color: #F2AE30; }
+.style-card.selected-reading  .style-name { color: #D4A853; }
+.style-card.selected-social   .style-name { color: #D94AA4; }
+.style-card.selected-logical  .style-name { color: #964AD9; }
+
+.style-check {
+position: absolute;
+top: 7px;
+left: 7px;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: rgba(255,255,255,0.06);
+border: 1.5px solid rgba(255,255,255,0.12);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 10px;
+transition: all 0.2s;
+}
+
+.style-card[class*=“selected”] .style-check {
+background: currentColor;
+border-color: currentColor;
+color: white;
+}
+.style-card.selected-visual   .style-check { background: #4A90D9; border-color: #4A90D9; }
+.style-card.selected-auditory .style-check { background: #3ECFA0; border-color: #3ECFA0; }
+.style-card.selected-kinetic  .style-check { background: #F2AE30; border-color: #F2AE30; }
+.style-card.selected-reading  .style-check { background: #D4A853; border-color: #D4A853; }
+.style-card.selected-social   .style-check { background: #D94AA4; border-color: #D94AA4; }
+.style-card.selected-logical  .style-check { background: #964AD9; border-color: #964AD9; }
+
+/* Card learning style tag in preview */
+.learning-style-tag {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 14px;
+border-radius: 50px;
+font-size: 12px;
+font-weight: 700;
+border: 1.5px solid;
+margin-bottom: 18px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+.score-overview { flex-direction: column; align-items: flex-start; }
+.card-top { flex-direction: column; }
+.style-cards { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+
+  <div class="header">
+    <div class="header-badge">✦ الثانوية الأولى بجازان ✦</div>
+    <h1>بطاقة النمو الذكي للطالبة</h1>
+    <p>تقييم تنموي شامل · يربط التحصيل بالمهارات والسلوك والمبادرات</p>
+  </div>
+
+  <!-- Student Info -->
+
+  <div class="student-section">
+    <h2>✦ &nbsp;بيانات الطالبة</h2>
+    <div class="student-grid">
+      <div class="field-group">
+        <label>اسم الطالبة</label>
+        <input type="text" id="studentName" placeholder="أدخلي اسم الطالبة">
+      </div>
+      <div class="field-group">
+        <label>الفصل / الشعبة</label>
+        <input type="text" id="className" placeholder="مثال: ثاني ثانوي – أ">
+      </div>
+      <div class="field-group">
+        <label>الشهر</label>
+        <select id="month">
+          <option value="محرم">محرم</option>
+          <option value="صفر">صفر</option>
+          <option value="ربيع الأول">ربيع الأول</option>
+          <option value="ربيع الآخر">ربيع الآخر</option>
+          <option value="جمادى الأولى">جمادى الأولى</option>
+          <option value="جمادى الآخرة">جمادى الآخرة</option>
+          <option value="رجب">رجب</option>
+          <option value="شعبان">شعبان</option>
+          <option value="رمضان">رمضان</option>
+          <option value="شوال">شوال</option>
+          <option value="ذو القعدة">ذو القعدة</option>
+          <option value="ذو الحجة">ذو الحجة</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>العام الدراسي</label>
+        <input type="text" id="year" value="1446 هـ">
+      </div>
+    </div>
+
+```
+<div class="learning-style-section">
+  <label>نمط التعلم · اختاري نمط الطالبة</label>
+  <div class="style-cards">
+    <div class="style-card" id="style-visual" onclick="selectStyle('visual',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">👁️</span>
+      <span class="style-name">بصري</span>
+      <span class="style-desc">تتعلم بالصور والمخططات</span>
+    </div>
+    <div class="style-card" id="style-auditory" onclick="selectStyle('auditory',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">👂</span>
+      <span class="style-name">سمعي</span>
+      <span class="style-desc">تتعلم بالاستماع والحوار</span>
+    </div>
+    <div class="style-card" id="style-kinetic" onclick="selectStyle('kinetic',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">✋</span>
+      <span class="style-name">حركي</span>
+      <span class="style-desc">تتعلم بالتجربة والحركة</span>
+    </div>
+    <div class="style-card" id="style-reading" onclick="selectStyle('reading',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">📖</span>
+      <span class="style-name">قرائي</span>
+      <span class="style-desc">تتعلم بالقراءة والكتابة</span>
+    </div>
+    <div class="style-card" id="style-social" onclick="selectStyle('social',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">👥</span>
+      <span class="style-name">اجتماعي</span>
+      <span class="style-desc">تتعلم بالعمل الجماعي</span>
+    </div>
+    <div class="style-card" id="style-logical" onclick="selectStyle('logical',this)">
+      <div class="style-check">✓</div>
+      <span class="style-emoji">🔢</span>
+      <span class="style-name">منطقي</span>
+      <span class="style-desc">تتعلم بالتحليل والمنطق</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- Skills Assessment -->
+
+  <div class="skills-section">
+
+```
+<!-- Academic -->
+<div class="skill-card">
+  <div class="skill-card-header">
+    <div class="skill-icon icon-gold">📚</div>
+    <div>
+      <h3>التقدم الأكاديمي</h3>
+      <p>الدرجات · الاختبارات · الواجبات</p>
+    </div>
+  </div>
+  <div class="level-buttons">
+    <button class="level-btn" data-skill="academic" data-level="mastered" onclick="setLevel('academic','mastered',this)">🟢 متقن</button>
+    <button class="level-btn" data-skill="academic" data-level="progress" onclick="setLevel('academic','progress',this)">🟡 في تقدم</button>
+    <button class="level-btn" data-skill="academic" data-level="support" onclick="setLevel('academic','support',this)">🔵 يحتاج دعم</button>
+  </div>
+  <div class="score-row">
+    <label>الدرجة</label>
+    <input type="range" id="academic-score" min="0" max="100" value="75" oninput="updateScore('academic')">
+    <span class="score-display" id="academic-val">75</span>
+  </div>
+  <textarea class="notes-input" id="academic-notes" rows="2" placeholder="ملاحظات حول التقدم الأكاديمي..."></textarea>
+</div>
+
+<!-- Language Skills -->
+<div class="skill-card">
+  <div class="skill-card-header">
+    <div class="skill-icon icon-emerald">🗣️</div>
+    <div>
+      <h3>المهارات اللغوية</h3>
+      <p>القراءة · الكتابة · التحدث · الاستماع</p>
+    </div>
+  </div>
+  <div class="level-buttons">
+    <button class="level-btn" data-skill="language" data-level="mastered" onclick="setLevel('language','mastered',this)">🟢 متقن</button>
+    <button class="level-btn" data-skill="language" data-level="progress" onclick="setLevel('language','progress',this)">🟡 في تقدم</button>
+    <button class="level-btn" data-skill="language" data-level="support" onclick="setLevel('language','support',this)">🔵 يحتاج دعم</button>
+  </div>
+  <div class="score-row">
+    <label>الدرجة</label>
+    <input type="range" id="language-score" min="0" max="100" value="70" oninput="updateScore('language')">
+    <span class="score-display" id="language-val">70</span>
+  </div>
+  <textarea class="notes-input" id="language-notes" rows="2" placeholder="ملاحظات حول المهارات اللغوية..."></textarea>
+</div>
+
+<!-- Thinking Skills -->
+<div class="skill-card">
+  <div class="skill-card-header">
+    <div class="skill-icon icon-blue">🧠</div>
+    <div>
+      <h3>مهارات التفكير</h3>
+      <p>النقدي · الإبداعي · حل المشكلات</p>
+    </div>
+  </div>
+  <div class="level-buttons">
+    <button class="level-btn" data-skill="thinking" data-level="mastered" onclick="setLevel('thinking','mastered',this)">🟢 متقن</button>
+    <button class="level-btn" data-skill="thinking" data-level="progress" onclick="setLevel('thinking','progress',this)">🟡 في تقدم</button>
+    <button class="level-btn" data-skill="thinking" data-level="support" onclick="setLevel('thinking','support',this)">🔵 يحتاج دعم</button>
+  </div>
+  <div class="score-row">
+    <label>الدرجة</label>
+    <input type="range" id="thinking-score" min="0" max="100" value="80" oninput="updateScore('thinking')">
+    <span class="score-display" id="thinking-val">80</span>
+  </div>
+  <textarea class="notes-input" id="thinking-notes" rows="2" placeholder="ملاحظات حول مهارات التفكير..."></textarea>
+</div>
+
+<!-- Commitment & Behavior -->
+<div class="skill-card">
+  <div class="skill-card-header">
+    <div class="skill-icon icon-rose">⭐</div>
+    <div>
+      <h3>الالتزام والسلوك</h3>
+      <p>الانضباط · الحضور · التعاون</p>
+    </div>
+  </div>
+  <div class="level-buttons">
+    <button class="level-btn" data-skill="behavior" data-level="mastered" onclick="setLevel('behavior','mastered',this)">🟢 متقن</button>
+    <button class="level-btn" data-skill="behavior" data-level="progress" onclick="setLevel('behavior','progress',this)">🟡 في تقدم</button>
+    <button class="level-btn" data-skill="behavior" data-level="support" onclick="setLevel('behavior','support',this)">🔵 يحتاج دعم</button>
+  </div>
+  <div class="score-row">
+    <label>الدرجة</label>
+    <input type="range" id="behavior-score" min="0" max="100" value="90" oninput="updateScore('behavior')">
+    <span class="score-display" id="behavior-val">90</span>
+  </div>
+  <textarea class="notes-input" id="behavior-notes" rows="2" placeholder="ملاحظات حول الالتزام والسلوك..."></textarea>
+</div>
+
+<!-- Initiatives -->
+<div class="skill-card">
+  <div class="skill-card-header">
+    <div class="skill-icon icon-purple">🚀</div>
+    <div>
+      <h3>المبادرات والمشاركات</h3>
+      <p>الأنشطة · المشاريع · القيادة</p>
+    </div>
+  </div>
+  <div class="level-buttons">
+    <button class="level-btn" data-skill="initiative" data-level="mastered" onclick="setLevel('initiative','mastered',this)">🟢 متقن</button>
+    <button class="level-btn" data-skill="initiative" data-level="progress" onclick="setLevel('initiative','progress',this)">🟡 في تقدم</button>
+    <button class="level-btn" data-skill="initiative" data-level="support" onclick="setLevel('initiative','support',this)">🔵 يحتاج دعم</button>
+  </div>
+  <div class="score-row">
+    <label>الدرجة</label>
+    <input type="range" id="initiative-score" min="0" max="100" value="65" oninput="updateScore('initiative')">
+    <span class="score-display" id="initiative-val">65</span>
+  </div>
+  <textarea class="notes-input" id="initiative-notes" rows="2" placeholder="ملاحظات حول المشاركات والمبادرات..."></textarea>
+</div>
+```
+
+  </div>
+
+  <!-- Monthly Challenge -->
+
+  <div class="challenge-section">
+    <h2>🏅 &nbsp;تحدي الشهر – شارات الإنجاز</h2>
+    <div class="challenge-grid" id="challengeGrid">
+      <div class="challenge-item" onclick="toggleChallenge(this, 'أفضل متقدمة لغويًا')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">🌟 أفضل متقدمة لغويًا</span>
+      </div>
+      <div class="challenge-item" onclick="toggleChallenge(this, 'نجمة التفكير الناقد')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">🧠 نجمة التفكير الناقد</span>
+      </div>
+      <div class="challenge-item" onclick="toggleChallenge(this, 'أكثر طالبة مشاركة')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">🙋 أكثر طالبة مشاركة</span>
+      </div>
+      <div class="challenge-item" onclick="toggleChallenge(this, 'قائدة الفصل')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">👑 قائدة الفصل</span>
+      </div>
+      <div class="challenge-item" onclick="toggleChallenge(this, 'أفضل إنجاز في المشاريع')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">🏆 أفضل إنجاز في المشاريع</span>
+      </div>
+      <div class="challenge-item" onclick="toggleChallenge(this, 'تميز في الالتزام')">
+        <label><input type="checkbox"></label>
+        <div class="challenge-check"></div>
+        <span class="challenge-text">⭐ تميز في الالتزام</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overall Score -->
+
+  <div class="score-section">
+    <div class="print-section-title">✦ &nbsp;ملخص مستوى النمو</div>
+    <div class="score-overview">
+      <div class="big-score">
+        <div class="number" id="overallScore">76</div>
+        <div class="label">المعدل العام</div>
+        <div id="levelBadge" class="level-badge badge-good" style="margin-top:12px;">✦ جيد جداً</div>
+      </div>
+      <div class="score-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>📚 الأكاديمي</span><span id="b-academic">75%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-gold" id="bf-academic" style="width:75%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>🗣️ اللغوي</span><span id="b-language">70%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-emerald" id="bf-language" style="width:70%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>🧠 التفكير</span><span id="b-thinking">80%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-blue" id="bf-thinking" style="width:80%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>⭐ السلوك</span><span id="b-behavior">90%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-rose" id="bf-behavior" style="width:90%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>🚀 المبادرات</span><span id="b-initiative">65%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-purple" id="bf-initiative" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="generateCard()">✨ &nbsp;توليد البطاقة</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ &nbsp;طباعة / PDF</button>
+    <button class="btn btn-outline" onclick="resetForm()">↺ &nbsp;إعادة تعيين</button>
+  </div>
+
+  <!-- Preview Card -->
+
+  <div class="preview-wrapper" id="previewWrapper">
+    <div class="print-section-title">✦ &nbsp;البطاقة الرقمية</div>
+    <div class="preview-card" id="previewCard">
+
+```
+  <div class="card-top">
+    <div>
+      <div class="card-school">الثانوية الأولى بجازان · مادة اللغة الإنجليزية</div>
+      <div class="card-student-name" id="previewName">اسم الطالبة</div>
+      <div id="previewLearningStyle"></div>
+      <div class="card-meta" id="previewMeta">الفصل · الشهر · العام</div>
+    </div>
+    <div class="card-score-circle" id="scoreCircle" style="--pct: 270deg">
+      <div class="card-score-inner">
+        <div class="num" id="previewScore">76</div>
+        <div class="lbl">معدل النمو</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-skills" id="previewSkills"></div>
+
+  <div class="card-badges" id="previewBadges"></div>
+
+  <div class="card-footer">
+    <div class="card-footer-text" id="previewDate">التاريخ: –</div>
+    <div class="card-footer-text">أُعدَّت بـ منصة النمو الذكي · المعلمة: نعمة</div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+  const skills = {
+    academic:  { label: 'الأكاديمي',  icon: '📚', fillClass: 'fill-gold' },
+    language:  { label: 'اللغوي',     icon: '🗣️', fillClass: 'fill-emerald' },
+    thinking:  { label: 'التفكير',    icon: '🧠', fillClass: 'fill-blue' },
+    behavior:  { label: 'السلوك',     icon: '⭐', fillClass: 'fill-rose' },
+    initiative:{ label: 'المبادرات', icon: '🚀', fillClass: 'fill-purple' }
+  };
+
+  const styleData = {
+    visual:   { label: 'بصري',     emoji: '👁️', color: '#4A90D9', cls: 'selected-visual' },
+    auditory: { label: 'سمعي',     emoji: '👂', color: '#3ECFA0', cls: 'selected-auditory' },
+    kinetic:  { label: 'حركي',     emoji: '✋', color: '#F2AE30', cls: 'selected-kinetic' },
+    reading:  { label: 'قرائي',    emoji: '📖', color: '#D4A853', cls: 'selected-reading' },
+    social:   { label: 'اجتماعي', emoji: '👥', color: '#D94AA4', cls: 'selected-social' },
+    logical:  { label: 'منطقي',   emoji: '🔢', color: '#964AD9', cls: 'selected-logical' }
+  };
+
+  let selectedStyle = null;
+
+  function selectStyle(key, el) {
+    // Remove all selections
+    document.querySelectorAll('.style-card').forEach(c => {
+      c.className = 'style-card';
+    });
+    if (selectedStyle === key) { selectedStyle = null; return; }
+    selectedStyle = key;
+    el.classList.add(styleData[key].cls);
+  }
+
+  const levels = {};
+  const challenges = [];
+
+  function setLevel(skill, level, btn) {
+    levels[skill] = level;
+    const btns = document.querySelectorAll(`[data-skill="${skill}"]`);
+    btns.forEach(b => b.className = 'level-btn');
+    btn.classList.add(`active-${level}`);
+    updateOverall();
+  }
+
+  function updateScore(skill) {
+    const val = document.getElementById(`${skill}-score`).value;
+    document.getElementById(`${skill}-val`).textContent = val;
+    document.getElementById(`b-${skill}`).textContent = val + '%';
+    document.getElementById(`bf-${skill}`).style.width = val + '%';
+    updateOverall();
+  }
+
+  function updateOverall() {
+    const keys = Object.keys(skills);
+    const avg = Math.round(keys.reduce((s, k) => s + parseInt(document.getElementById(`${k}-score`).value), 0) / keys.length);
+    document.getElementById('overallScore').textContent = avg;
+
+    const badge = document.getElementById('levelBadge');
+    if (avg >= 85) { badge.className = 'level-badge badge-excellent'; badge.textContent = '🌟 ممتاز'; }
+    else if (avg >= 70) { badge.className = 'level-badge badge-good'; badge.textContent = '✦ جيد جداً'; }
+    else { badge.className = 'level-badge badge-needs'; badge.textContent = '💙 يحتاج دعم'; }
+  }
+
+  function toggleChallenge(el, name) {
+    el.classList.toggle('selected');
+    const check = el.querySelector('.challenge-check');
+    if (el.classList.contains('selected')) {
+      check.textContent = '✓';
+      if (!challenges.includes(name)) challenges.push(name);
+    } else {
+      check.textContent = '';
+      const i = challenges.indexOf(name);
+      if (i > -1) challenges.splice(i, 1);
+    }
+  }
+
+  function generateCard() {
+    const name = document.getElementById('studentName').value || 'اسم الطالبة';
+    const cls = document.getElementById('className').value || 'الفصل';
+    const month = document.getElementById('month').value;
+    const year = document.getElementById('year').value;
+    const keys = Object.keys(skills);
+    const avg = Math.round(keys.reduce((s, k) => s + parseInt(document.getElementById(`${k}-score`).value), 0) / keys.length);
+
+    document.getElementById('previewName').textContent = name;
+    document.getElementById('previewMeta').textContent = `${cls} · شهر ${month} · ${year}`;
+
+    // Learning style tag
+    const lsEl = document.getElementById('previewLearningStyle');
+    if (selectedStyle) {
+      const s = styleData[selectedStyle];
+      lsEl.innerHTML = `<span class="learning-style-tag" style="background:${s.color}18;border-color:${s.color};color:${s.color};margin-top:6px;">${s.emoji} نمط التعلم: ${s.label}</span>`;
+    } else {
+      lsEl.innerHTML = '';
+    }
+    document.getElementById('previewScore').textContent = avg;
+    document.getElementById('previewDate').textContent = `شهر: ${month} · ${year}`;
+
+    const pct = (avg / 100) * 360;
+    document.getElementById('scoreCircle').style.setProperty('--pct', pct + 'deg');
+    document.getElementById('scoreCircle').style.background = `conic-gradient(var(--gold) ${pct}deg, rgba(255,255,255,0.05) 0%)`;
+
+    // Skills
+    const skillsHTML = keys.map(k => {
+      const score = document.getElementById(`${k}-score`).value;
+      const lvl = levels[k] || 'progress';
+      const tagMap = { mastered: ['tag-mastered','متقن'], progress: ['tag-progress','في تقدم'], support: ['tag-support','يحتاج دعم'] };
+      const [cls2, lbl] = tagMap[lvl];
+      return `<div class="card-skill-item">
+        <div class="card-skill-header"><span>${skills[k].icon}</span><span>${skills[k].label}</span></div>
+        <div class="mini-bar"><div class="mini-bar-fill ${skills[k].fillClass}" style="width:${score}%"></div></div>
+        <span class="skill-level-tag ${cls2}">${lbl} · ${score}%</span>
+      </div>`;
+    }).join('');
+    document.getElementById('previewSkills').innerHTML = skillsHTML;
+
+    // Badges
+    let badgesHTML = '';
+    if (avg >= 85) badgesHTML += '<div class="badge-chip">🌟 متميزة</div>';
+    if (avg >= 90) badgesHTML += '<div class="badge-chip">🏆 نجمة الشهر</div>';
+    const academic = parseInt(document.getElementById('academic-score').value);
+    if (academic >= 80) badgesHTML += '<div class="badge-chip">📚 تفوق أكاديمي</div>';
+    challenges.forEach(c => { badgesHTML += `<div class="badge-chip">🏅 ${c}</div>`; });
+    document.getElementById('previewBadges').innerHTML = badgesHTML;
+
+    const wrapper = document.getElementById('previewWrapper');
+    wrapper.classList.add('visible');
+    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetForm() {
+    document.getElementById('studentName').value = '';
+    document.getElementById('className').value = '';
+    const keys = Object.keys(skills);
+    keys.forEach(k => {
+      document.getElementById(`${k}-score`).value = 75;
+      document.getElementById(`${k}-val`).textContent = 75;
+      document.getElementById(`b-${k}`).textContent = '75%';
+      document.getElementById(`bf-${k}`).style.width = '75%';
+      document.querySelectorAll(`[data-skill="${k}"]`).forEach(b => b.className = 'level-btn');
+      document.getElementById(`${k}-notes`).value = '';
+      levels[k] = undefined;
+    });
+    document.querySelectorAll('.challenge-item').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.challenge-check').textContent = '';
+    });
+    challenges.length = 0;
+    selectedStyle = null;
+    document.querySelectorAll('.style-card').forEach(c => c.className = 'style-card');
+    document.getElementById('previewWrapper').classList.remove('visible');
+    updateOverall();
+  }
+</script>
+
+</body>
+</html>
